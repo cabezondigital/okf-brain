@@ -2,11 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-brightgreen.svg)](https://nodejs.org/)
-[![Standard](https://img.shields.io/badge/Standard-OKF%20v0.2-blueviolet.svg)](https://github.com/OpenKnowledgeFormat/okf-spec)
+[![Standard](https://img.shields.io/badge/Standard-OKF%20v0.3-blueviolet.svg)](https://github.com/OpenKnowledgeFormat/okf-spec)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Compatible-orange.svg)](https://anthropic.com/)
 [![Antigravity](https://img.shields.io/badge/Google%20Antigravity-Ready-4285F4.svg)](https://deepmind.google/)
 
-> **Universal AI Knowledge Vault Framework, Interactive Onboarding CLI & 3D Galaxy Visualizer.**  
+> **Universal AI Knowledge Vault Framework, Interactive Onboarding CLI & Standalone 3D Galaxy Visualizer Integration.**  
 > Seamlessly importable into any repository. Native support for **Claude Code**, **Google Antigravity**, and **Cursor**.
 
 ---
@@ -17,7 +17,7 @@
 
 ## 💡 What is OKF Brain?
 
-**OKF Brain** turns any project or workspace into an interconnected, self-learning knowledge vault governed by the **Open Knowledge Format v0.2 (OKF v0.2)**.
+**OKF Brain** turns any project or workspace into an interconnected, self-learning knowledge vault governed by the **Open Knowledge Format v0.3 (OKF v0.3)**.
 
 <p align="center">
   <img src="assets/architecture_ecosystem.svg" alt="OKF Brain &amp; Autonomous AI Ecosystem Architecture" width="100%" style="border-radius: 10px; border: 1px solid #334155;" />
@@ -53,7 +53,7 @@ npx okf-brain init
 | Command | Description |
 | :--- | :--- |
 | `npx okf-brain init` | Launch the interactive onboarding wizard to scaffold the vault and AI harness files. |
-| `npx okf-brain viz` | Launch the real-time WebGL 3D Galaxy Visualizer on `http://localhost:4000/`. |
+| `npx okf-brain viz` | Print exact launch instructions for the standalone [okf-galaxy-visualizer](https://github.com/cabezondigital/okf-galaxy-visualizer) pointing to your vault. |
 | `npx okf-brain consolidate` | Run the daily auto-learning loop to synthesize logs and update the brain graph. |
 | `npx okf-brain lint` | Validate vault integrity, missing frontmatter IDs, and broken `[[wikilinks]]`. |
 
@@ -61,7 +61,7 @@ npx okf-brain init
 
 ## 🎮 3D Visualizer Controls & Hotkeys
 
-When running `npx okf-brain viz`, the visualizer provides executive navigation controls:
+When running the standalone [okf-galaxy-visualizer](https://github.com/cabezondigital/okf-galaxy-visualizer) (`npm start -- --vault="/path/to/vault"`), the visualizer provides executive navigation controls:
 
 - **🎯 Cluster Fly-To**: Open **Categories** in the top bar and click the `🎯` target icon next to any group to smoothly fly the camera directly into that stellar cluster.
 - **🎨 Chromatic Palette**: Each category features an illuminated chromatic dot and hex badge matching its 3D orbital stars.
@@ -81,7 +81,7 @@ Equip any existing repository or workspace with an **OKF Brain** simply by pasti
 Copy and paste this directly into **Claude Code** (`claude`):
 
 ```markdown
-I want to equip this workspace with an OKF Brain (Open Knowledge Format v0.2) and a 3D Galaxy Visualizer using the `okf-brain` framework (https://github.com/cabezondigital/okf-brain).
+I want to equip this workspace with an OKF Brain (Open Knowledge Format v0.3) and integrate the standalone 3D Galaxy Visualizer (`okf-galaxy-visualizer`) using the `okf-brain` framework (https://github.com/cabezondigital/okf-brain).
 
 Please execute the following:
 0. Context Gathering & User Interview: BEFORE generating any files, STOP and ask me the following questions to understand my context:
@@ -98,13 +98,13 @@ Please execute the following:
    - Configure category clusters tailored to this project (e.g., `architecture`, `decisions`, `specs`, `learnings`).
    - Create root category index files with YAML frontmatter (`isRoot: true`) and initial starter nodes for existing subsystems.
 3. Configure Claude Code harnesses:
-   - Create or update `CLAUDE.md` specifying the OKF v0.2 frontmatter rules (`id`, `title`, `category`, `tags`, `created`, `updated`) and mandatory `[[wikilinks]]`.
+   - Create or update `CLAUDE.md` specifying the OKF v0.3 frontmatter rules (`id`, `title`, `category`, `okf_version: "0.3"`, `tags`, `created`, `updated`), optional provenance fields (`generated_by`, `verified_by`, `verified_at`, `source_path`), and mandatory `[[wikilinks]]`.
    - Setup `.claude/commands/brain-viz.md` (`/brain-viz`) and `.claude/commands/brain-consolidate.md` (`/brain-consolidate`).
 4. Setup the continuous learning pipeline:
    - Configure `./storage/logs` (or `./logs`) for daily conversation and operational history.
    - Run `npx okf-brain consolidate` to verify the daily synthesis loop.
 5. Validate graph topology by running `npx okf-brain lint`.
-6. Provide instructions on how to view the live 3D Galaxy using `npx okf-brain viz`.
+6. Provide instructions on how to view the live 3D Galaxy using the standalone `okf-galaxy-visualizer` repository (`https://github.com/cabezondigital/okf-galaxy-visualizer`, or print the exact command via `npx okf-brain viz`).
 ```
 
 ---
@@ -125,7 +125,7 @@ Please perform these setup steps:
    Wait for my answers before proceeding.
 1. Language Preference: Set the workspace and vault language to **Spanish** (or English/your chosen language). All newly authored notes, rules, and daily consolidations must be in this language.
 2. Workspace Inspection: Explore this repository to identify key domain entities, tech stack, and workflows.
-3. Scaffold OKF v0.2 Vault:
+3. Scaffold OKF v0.3 Vault:
    - Initialize the knowledge vault under `./brain` using `npx okf-brain init` or programmatic scaffolding.
    - Create the root celestial stars (e.g., `architecture.md`, `decisions.md`, `learnings.md`) with valid YAML frontmatter.
    - Extract 3-5 existing core architectural patterns from this project into atomic markdown nodes with bidirectional `[[wikilinks]]`.
@@ -135,7 +135,7 @@ Please perform these setup steps:
 4. Verify & Consolidate:
    - Run `npx okf-brain lint` to guarantee zero broken links and valid YAML metadata.
    - Run `npx okf-brain consolidate` to test the automated daily synthesis engine.
-5. Launch Visualizer: Confirm the 3D Galaxy Visualizer is ready to run via `npx okf-brain viz`.
+5. Launch Visualizer: Confirm the standalone 3D Galaxy Visualizer (`https://github.com/cabezondigital/okf-galaxy-visualizer`) command via `npx okf-brain viz`.
 ```
 
 ---
@@ -146,8 +146,8 @@ Please perform these setup steps:
 
 ### 1. Claude Code (`CLAUDE.md` + Slash Commands)
 Automatically generates:
-- **`CLAUDE.md`**: Enforces OKF v0.2 frontmatter schemas, atomic note guidelines, and semantic linking rules.
-- **`.claude/commands/brain-viz.md`**: `/brain-viz` shortcut to launch the 3D galaxy viewer.
+- **`CLAUDE.md`**: Enforces OKF v0.3 frontmatter schemas, optional provenance metadata, atomic note guidelines, and semantic linking rules.
+- **`.claude/commands/brain-viz.md`**: `/brain-viz` shortcut with exact launch instructions for standalone `okf-galaxy-visualizer`.
 - **`.claude/commands/brain-consolidate.md`**: `/brain-consolidate` shortcut to synthesize daily learnings.
 
 ### 2. Google Antigravity & Gemini (`GEMINI.md` + Skills)
@@ -173,6 +173,8 @@ Stop losing context between sessions. The continuous learning engine (`okf-brain
 
 ## 🌌 3D Galaxy Visualizer Engine
 
+The WebGL 3D Galaxy Visualizer is maintained in its dedicated standalone repository: [cabezondigital/okf-galaxy-visualizer](https://github.com/cabezondigital/okf-galaxy-visualizer).
+
 Built directly on Three.js and WebGL:
 - **Orbital Keplerian Physics**: Planets rotate smoothly around central cluster stars.
 - **Armillary Orbit Rings**: Visual celestial wireframes per cluster.
@@ -181,25 +183,38 @@ Built directly on Three.js and WebGL:
 - **Speed Slider**: Real-time control from `0.0x` (Orbital Pause) to `3.0x` (Warp Speed).
 - **High-DPI Retina Labels**: Crisp, readable typography with proximity LOD.
 
-To launch the visualizer anytime:
+To launch the visualizer against your vault:
 ```bash
+# Print the exact command tailored to your current workspace vault:
 npx okf-brain viz --port 4000
+
+# Clone & run the standalone visualizer:
+git clone https://github.com/cabezondigital/okf-galaxy-visualizer.git
+cd okf-galaxy-visualizer
+npm install
+PORT=4000 npm start -- --vault="/path/to/your/brain"
 ```
 
 ---
 
-## 📄 OKF v0.2 Markdown Specification
+## 📄 OKF v0.3 Markdown Specification
 
-Every node in an OKF brain follows strict frontmatter formatting:
+Every node in an OKF v0.3 brain follows strict frontmatter formatting with optional provenance fields:
 
 ```markdown
 ---
 id: "unique_kebab_case_id"
 title: "Human Readable Title"
 category: "architecture"
+okf_version: "0.3"
 tags: [database, caching, performance]
 created: "2026-09-12"
 updated: "2026-09-12"
+# Optional OKF v0.3 provenance metadata:
+generated_by: "okf-brain-consolidator"
+verified_by: "reviewer-id"
+verified_at: "2026-09-12"
+source_path: "docs/architecture/caching.md"
 ---
 
 # Title of the Note

@@ -13,8 +13,8 @@ const program = new Command();
 
 program
   .name('okf-brain')
-  .description('Universal AI Knowledge Vault & Brain Framework (OKF v0.2 + 3D Galaxy Visualizer)')
-  .version('1.0.0');
+  .description('Universal AI Knowledge Vault & Brain Framework (OKF v0.3)')
+  .version('1.1.0');
 
 // Command: init
 program
@@ -37,7 +37,7 @@ program
       console.log(pc.white(`🤖 AI harnesses:     ${config.aiAssistants.join(', ')}`));
       console.log(pc.gray('---------------------------------------------------------------'));
       console.log(pc.yellow('\nNext steps:'));
-      console.log(pc.white('  1. Launch 3D Galaxy Visualizer:  ') + pc.bold(pc.cyan('npx okf-brain viz')));
+      console.log(pc.white('  1. 3D Galaxy Visualizer setup:  ') + pc.bold(pc.cyan('npx okf-brain viz')) + pc.gray(' (uses standalone okf-galaxy-visualizer)'));
       console.log(pc.white('  2. Run Daily Consolidation:     ') + pc.bold(pc.cyan('npx okf-brain consolidate')));
       console.log(pc.white('  3. Open with Claude Code or Antigravity to begin pair-programming!\n'));
     } catch (err) {
@@ -49,14 +49,34 @@ program
 // Command: viz
 program
   .command('viz')
-  .description('Launch the real-time 3D Galaxy WebGL Visualizer')
+  .description('Print launch instructions for the standalone okf-galaxy-visualizer WebGL app')
   .option('-p, --port <number>', 'HTTP server port', '4000')
   .option('-v, --vault <path>', 'Custom path to OKF vault')
   .action((options) => {
     const cwd = process.cwd();
-    console.log(pc.yellow('\n⚠️ The built-in visualizer has been deprecated.'));
-    console.log(pc.white('Please use the standalone ') + pc.bold(pc.cyan('okf-galaxy-visualizer')) + pc.white(' repository instead.'));
-    console.log(pc.white('It contains the latest WebGL optimizations and custom styling rules.\n'));
+    let vaultPath = options.vault;
+    if (!vaultPath) {
+      const configPath = path.join(cwd, 'okf.config.json');
+      if (fs.existsSync(configPath)) {
+        const config: OKFConfig = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+        vaultPath = config.vaultPath;
+      } else {
+        vaultPath = './brain';
+      }
+    }
+
+    const absVaultPath = path.resolve(cwd, vaultPath);
+    const port = options.port || '4000';
+
+    console.log(pc.cyan(pc.bold('\n🌌 OKF 3D Galaxy Visualizer (Standalone App)\n')));
+    console.log(pc.white('The WebGL visualizer is maintained in its dedicated repository:'));
+    console.log(pc.bold(pc.blue('  https://github.com/cabezondigital/okf-galaxy-visualizer\n')));
+    console.log(pc.white('Run it against your vault with:'));
+    console.log(pc.gray('  git clone https://github.com/cabezondigital/okf-galaxy-visualizer.git'));
+    console.log(pc.gray('  cd okf-galaxy-visualizer'));
+    console.log(pc.gray('  npm install'));
+    console.log(pc.bold(pc.green(`  PORT=${port} npm start -- --vault="${absVaultPath}"\n`)));
+    console.log(pc.white(`Then open ${pc.bold(pc.cyan(`http://localhost:${port}`))} in your browser.\n`));
   });
 
 // Command: consolidate
@@ -118,7 +138,7 @@ program
     });
 
     if (warnings === 0) {
-      console.log(pc.green('🎉 All nodes and links comply with OKF v0.2 specification!\n'));
+      console.log(pc.green('🎉 All nodes and links comply with OKF v0.3 specification!\n'));
     } else {
       console.log(pc.yellow(`\nFound ${warnings} warning(s). Review guidelines in CLAUDE.md / GEMINI.md.\n`));
     }

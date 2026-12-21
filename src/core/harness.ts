@@ -34,10 +34,10 @@ function generateClaudeMD(cwd: string, config: OKFConfig) {
 
 ## 🌌 OKF Brain & Vault Architecture
 
-This workspace uses the **Open Knowledge Format v0.2 (OKF v0.2)** to manage its memory and knowledge graph. The vault is located at:
+This workspace uses the **Open Knowledge Format v0.3 (OKF v0.3)** to manage its memory and knowledge graph. The vault is located at:
 - **Vault Directory**: \`${config.vaultPath}\`
-- **Specification**: OKF v0.2 YAML Frontmatter + [[wikilinks]]
-- **Visualizer**: Real-time 3D Galaxy graph accessible via \`npx okf-brain viz\`
+- **Specification**: OKF v0.3 YAML Frontmatter + [[wikilinks]]
+- **Visualizer**: Standalone 3D Galaxy graph via [okf-galaxy-visualizer](https://github.com/cabezondigital/okf-galaxy-visualizer) (run \`npx okf-brain viz\` for launch instructions)
 
 ---
 
@@ -45,16 +45,22 @@ This workspace uses the **Open Knowledge Format v0.2 (OKF v0.2)** to manage its 
 
 Whenever you learn new architectural facts, user preferences, client details, meeting outcomes, or technical solutions:
 
-1. **Format Specification (Strict OKF v0.2)**:
+1. **Format Specification (Strict OKF v0.3)**:
    Every markdown file in \`${config.vaultPath}\` MUST begin with YAML frontmatter:
    \`\`\`yaml
    ---
    id: "kebab_case_unique_identifier"
    title: "Clean Human Readable Title"
    category: "${config.categories[0]?.id || 'learnings'}"
+   okf_version: "0.3"
    tags: [tag1, tag2]
    created: "YYYY-MM-DD"
    updated: "YYYY-MM-DD"
+   # Optional OKF v0.3 provenance metadata:
+   # generated_by: "agent-or-script-id"
+   # verified_by: "reviewer-id"
+   # verified_at: "YYYY-MM-DD"
+   # source_path: "path/to/source/doc"
    ---
    \`\`\`
 
@@ -75,7 +81,7 @@ ${config.categories.map(c => `   - \`${c.id}/\`: ${c.label} (${c.description})`)
 
 ## 🛠️ Slash Commands & Utility Scripts
 
-- **View 3D Galaxy Graph**: Run \`npx okf-brain viz\`
+- **View 3D Galaxy Graph**: Run \`npx okf-brain viz\` to print launch instructions for \`okf-galaxy-visualizer\` (\`npm start -- --vault="${config.vaultPath}"\`)
 - **Run Brain Consolidation**: Run \`npx okf-brain consolidate\`
 - **Lint Brain Integrity**: Run \`npx okf-brain lint\`
 `;
@@ -85,7 +91,7 @@ ${config.categories.map(c => `   - \`${c.id}/\`: ${c.label} (${c.description})`)
   // Also create .claude/commands/ if requested
   const claudeCmdDir = path.join(cwd, '.claude', 'commands');
   fs.mkdirSync(claudeCmdDir, { recursive: true });
-  fs.writeFileSync(path.join(claudeCmdDir, 'brain-viz.md'), `Launch the OKF 3D Galaxy Visualizer:\n\`\`\`bash\nnpx okf-brain viz\n\`\`\``);
+  fs.writeFileSync(path.join(claudeCmdDir, 'brain-viz.md'), `Launch the standalone OKF 3D Galaxy Visualizer (\`https://github.com/cabezondigital/okf-galaxy-visualizer\`):\n\`\`\`bash\n# Print exact vault launch command:\nnpx okf-brain viz\n\n# Inside okf-galaxy-visualizer:\nnpm start -- --vault="${config.vaultPath}"\n\`\`\``);
   fs.writeFileSync(path.join(claudeCmdDir, 'brain-consolidate.md'), `Consolidate today's learnings into the OKF brain:\n\`\`\`bash\nnpx okf-brain consolidate\n\`\`\``);
 }
 
@@ -96,7 +102,7 @@ function generateAntigravityHarness(cwd: string, config: OKFConfig) {
 
 ## 🌌 OKF Brain Integration (Active Knowledge Base)
 
-This project maintains an active, self-learning knowledge graph under \`${config.vaultPath}\` compliant with **Open Knowledge Format v0.2**.
+This project maintains an active, self-learning knowledge graph under \`${config.vaultPath}\` compliant with **Open Knowledge Format v0.3**.
 
 ### 🌐 Language Mandate:
 - **Language**: **${config.language.toUpperCase()}** (${config.language.startsWith('es') ? 'Español' : 'English'}).
@@ -112,9 +118,15 @@ This project maintains an active, self-learning knowledge graph under \`${config
      id: "kebab_case_id"
      title: "Descriptive Title"
      category: "category_name"
+     okf_version: "0.3"
      tags: [tag1, tag2]
      created: "YYYY-MM-DD"
      updated: "YYYY-MM-DD"
+     # Optional OKF v0.3 provenance metadata:
+     # generated_by: "agent-or-script-id"
+     # verified_by: "reviewer-id"
+     # verified_at: "YYYY-MM-DD"
+     # source_path: "path/to/source/doc"
      ---
      \`\`\`
    - Connect concepts with bidirectional \`[[wikilinks]]\`.
@@ -130,7 +142,7 @@ This project maintains an active, self-learning knowledge graph under \`${config
 
   const skillMd = `---
 name: okf-brain
-description: Interact with, query, lint, and consolidate the project OKF v0.2 3D Knowledge Brain.
+description: Interact with, query, lint, and consolidate the project OKF v0.3 3D Knowledge Brain.
 ---
 
 # OKF Brain Skill for Antigravity
@@ -142,7 +154,7 @@ This skill allows Antigravity agents to read, query, validate, and trigger daily
 ### Core Commands:
 - **Inspect Graph Topology**: \`npx okf-brain lint\`
 - **Run Daily Learning Consolidation**: \`npx okf-brain consolidate\`
-- **Launch 3D WebGL Galaxy Visualizer**: \`npx okf-brain viz\`
+- **Launch 3D WebGL Galaxy Visualizer**: Run \`npx okf-brain viz\` for instructions using standalone \`okf-galaxy-visualizer\` (\`npm start -- --vault="${config.vaultPath}"\`)
 
 ### Linking Rules:
 - Enforce \`[[wikilinks]]\` for all concept cross-references.
@@ -155,10 +167,10 @@ function generateCursorRules(cwd: string, config: OKFConfig) {
   const cursorRulesPath = path.join(cwd, '.cursorrules');
   const content = `# Cursor / Windsurf Rules for ${config.projectName}
 
-- Always respect the OKF v0.2 vault at \`${config.vaultPath}\`.
-- Every markdown note in the vault must have valid YAML frontmatter (id, title, category, tags, created, updated).
+- Always respect the OKF v0.3 vault at \`${config.vaultPath}\`.
+- Every markdown note in the vault must have valid YAML frontmatter (id, title, category, okf_version: "0.3", tags, created, updated) with optional provenance fields (generated_by, verified_by, verified_at, source_path).
 - Link related notes using [[wikilinks]] notation.
-- Run \`npx okf-brain viz\` to preview the 3D galaxy graph.
+- Run \`npx okf-brain viz\` for standalone \`okf-galaxy-visualizer\` instructions (\`npm start -- --vault="${config.vaultPath}"\`) to preview the 3D galaxy graph.
 `;
   fs.writeFileSync(cursorRulesPath, content, 'utf-8');
 }

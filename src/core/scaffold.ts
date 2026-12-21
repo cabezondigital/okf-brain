@@ -120,6 +120,7 @@ export function scaffoldVault(cwd: string, answers: OnboardingAnswers): OKFConfi
         id: `root_${cat.id}`,
         title: cat.label,
         category: cat.id,
+        okf_version: '0.3',
         isRoot: true,
         color: cat.color,
         description: cat.description,
@@ -146,6 +147,7 @@ ${cat.description}.
         id: `welcome_${cat.id}`,
         title: `Welcome to ${cat.label}`,
         category: cat.id,
+        okf_version: '0.3',
         tags: [cat.id, 'starter', 'welcome'],
         created: today,
         updated: today

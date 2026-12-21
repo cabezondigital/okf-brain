@@ -64,6 +64,8 @@ export function consolidateDailyKnowledge(cwd: string, targetDate?: string): Con
     id: `learning_${dateStr.replace(/-/g, '_')}_daily_consolidation`,
     title: `Daily Consolidation: ${dateStr}`,
     category: 'learnings',
+    okf_version: '0.3',
+    generated_by: 'okf-brain-consolidator',
     tags: ['consolidation', 'daily-learning', 'synthesis'],
     date: dateStr,
     created: dateStr,

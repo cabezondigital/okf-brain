@@ -9,6 +9,11 @@ export interface OKFNodeMetadata {
   priority?: string;
   status?: string;
   source?: string;
+  okf_version?: string;
+  generated_by?: string;
+  verified_by?: string;
+  verified_at?: string;
+  source_path?: string;
   [key: string]: any;
 }
 

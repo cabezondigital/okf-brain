@@ -9,7 +9,7 @@ export async function runOnboardingWizard(cwd: string): Promise<OnboardingAnswer
   console.log('\n' + pc.cyan('==============================================================='));
   console.log(pc.bold(pc.cyan('       🌌 WELCOME TO OKF BRAIN - SYSTEM ONBOARDING WIZARD')));
   console.log(pc.cyan('==============================================================='));
-  console.log(pc.gray(' Scaffold a self-learning Open Knowledge Format (OKF v0.2) vault'));
+  console.log(pc.gray(' Scaffold a self-learning Open Knowledge Format (OKF v0.3) vault'));
   console.log(pc.gray(' with 3D Galaxy WebGL Visualizer, Claude Code, and Antigravity.\n'));
 
   try {
